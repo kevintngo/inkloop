@@ -99,7 +99,7 @@ export async function checkGallery({ page, base, local, resize }) {
   async function gallery() {
     await page.goto(base + '?still');
     await page.waitForFunction(() => document.querySelector('#motion').title);
-    assert.equal(await page.locator('.intro p').innerText(), 'Gothic Storybook');
+    assert.equal(await page.locator('.intro p').innerText(), 'Medieval Storybook');
     for (const view of [phone, { width: 320, height: 568 }, { width: 768, height: 1024 }, desktop])
       await resize(page, view, false);
     const art = new Set();

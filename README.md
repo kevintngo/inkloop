@@ -4,7 +4,7 @@ Art styles for coding agents.
 
 [**Browse the collection**](https://kevintngo.github.io/inkloop/) · [Add a style](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-## Rune · Gothic Storybook
+## Rune · Medieval Storybook
 
 [![Inkloop Rune — a red dragon guarding a floating star](site/rune/media/cover.webp)](https://kevintngo.github.io/inkloop/rune/)
 

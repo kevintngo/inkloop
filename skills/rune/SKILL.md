@@ -1,16 +1,16 @@
 ---
 name: rune
 description: >-
-  Use Inkloop Rune for Gothic Storybook illustration, ornamental lettering, icons, websites,
-  interfaces, animation and games. Use when the user asks for Rune, medieval storybook art,
-  illuminated borders, heraldic creatures or a hand-inked fantasy look.
+  Use Inkloop Rune for Medieval Storybook illustrations, ornamental lettering, icons, websites,
+  interfaces, animation and games. Use when the user asks for Rune, illuminated borders,
+  heraldic creatures or a hand-inked fantasy look.
 license: MIT
 metadata:
   title: Rune
-  summary: Gothic Storybook
+  summary: Medieval Storybook
 ---
 
-# Rune · Gothic Storybook
+# Rune · Medieval Storybook
 
 Think of a medieval bestiary. An uneven dark contour holds the silhouette. Jewel colors sit between bands of tarnished gold. Thorny stems, pointed arches and small stars repeat across a page. Give the subject a recognizable gesture and leave room for the eye to rest.
 
