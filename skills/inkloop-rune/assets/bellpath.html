@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf3e3" />
+    <title>Bellpath</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./rune/stage.css" />
+  </head>
+  <body>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <p id="chapter"></p>
+        <h1>Bellpath</h1>
+        <p id="score"></p>
+      </header>
+      <div
+        id="field"
+        role="application"
+        tabindex="0"
+        aria-label="Stepping stones"
+        aria-describedby="help status"
+      ></div>
+      <footer>
+        <p id="hint">
+          Tap blue stones or use arrow keys. Ring all bells, then exit. Stones sink behind you.
+        </p>
+        <nav aria-label="Puzzle controls">
+          <button id="undo" aria-keyshortcuts="U">Undo</button>
+          <button id="restart" aria-keyshortcuts="R">Restart</button>
+        </nav>
+      </footer>
+      <p id="help" class="sr">
+        Use arrow keys or W A S D to hop between adjacent stones. Press U to undo and R to restart the
+        current garden.
+      </p>
+      <p id="status" class="sr" role="status" aria-atomic="true"></p>
+      <dialog aria-labelledby="result" aria-describedby="summary">
+        <h2 id="result"></h2>
+        <p id="summary"></p>
+        <button id="next" class="primary" autofocus></button>
+      </dialog>
+      <noscript>Enable JavaScript to play Bellpath.</noscript>
+    </main>
+    <script type="module" src="./bellpath/main.js"></script>
+  </body>
+</html>

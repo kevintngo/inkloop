@@ -1,0 +1,7 @@
+interface:
+  display_name: 'Inkloop Rune'
+  short_description: 'Draw and animate ink and colored-pencil games'
+  icon_small: './assets/nib.svg'
+  icon_large: './assets/nib.svg'
+  brand_color: '#941329'
+  default_prompt: 'Use $inkloop-rune to build a playable game in the ink and colored-pencil style of The Briar King.'

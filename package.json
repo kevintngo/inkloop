@@ -1,0 +1,28 @@
+{
+  "name": "inkloop-rune",
+  "version": "1.0.0",
+  "description": "An agent skill for playable, hand-inked games on paper.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "format": "prettier --write .",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.js",
+    "check": "prettier --check . && npm test && npm run build && npm run test:browser"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 104,
+    "trailingComma": "all"
+  }
+}
