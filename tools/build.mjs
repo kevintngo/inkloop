@@ -1,32 +1,38 @@
-import { build } from 'esbuild';
-import { copyFile, writeFile, mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { standalone } from '../skills/inkloop-rune/scripts/pack.mjs';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import { discover, card, root } from './collection.mjs';
 
-const root = new URL('../', import.meta.url);
-const assets = new URL('skills/inkloop-rune/assets/', root);
+const styles = await discover();
 const dist = new URL('dist/', root);
-const games = ['bellpath', 'reef-post', 'starwright'];
-await mkdir(new URL('media/', dist), { recursive: true });
+const site = new URL('site/', root);
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist);
 
-for (const game of games) {
-  const entry = fileURLToPath(new URL(game + '.html', assets));
-  const html = await standalone(entry, build);
-  await writeFile(new URL(game + '.html', dist), html);
+for (const style of styles) {
+  const output = new URL(style.name + '/', dist);
+  if (style.custom) {
+    await mkdir(output);
+    const { buildGallery } = await import(new URL('build.mjs', style.site));
+    await buildGallery({ output, site: style.site, skill: style.skill });
+  } else if (style.gallery) {
+    await cp(style.site, output, {
+      recursive: true,
+      filter: (path) => !basename(path).startsWith('.'),
+    });
+  }
+  if (style.cover && (style.custom || !style.gallery)) {
+    await mkdir(new URL('media/', output), { recursive: true });
+    await copyFile(new URL('media/cover.webp', style.site), new URL('media/cover.webp', output));
+  }
+  console.log(`Built ${style.name}${style.gallery ? ' with gallery' : ''}`);
 }
-await copyFile(new URL('site/index.html', root), new URL('index.html', dist));
-await copyFile(new URL('nib.svg', assets), new URL('nib.svg', dist));
-for (const game of games) {
-  const name = 'media/' + game + '.webp';
-  await copyFile(new URL(name, root), new URL(name, dist));
-}
+
+const template = await readFile(new URL('index.html', site), 'utf8');
+await writeFile(
+  new URL('index.html', dist),
+  template.replace('{{styles}}', () => styles.map(card).join('\n')),
+);
+for (const name of ['catalog.css', 'copy.js', 'nib.svg'])
+  await copyFile(new URL(name, site), new URL(name, dist));
 await copyFile(new URL('LICENSE', root), new URL('LICENSE', dist));
 await writeFile(new URL('.nojekyll', dist), '');
-await build({
-  entryPoints: ['site.js', 'site.css'].map((file) => fileURLToPath(new URL('site/' + file, root))),
-  bundle: true,
-  minify: true,
-  legalComments: 'none',
-  target: 'es2022',
-  outdir: fileURLToPath(dist),
-});

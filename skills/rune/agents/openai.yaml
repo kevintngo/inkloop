@@ -4,4 +4,4 @@ interface:
   icon_small: './assets/nib.svg'
   icon_large: './assets/nib.svg'
   brand_color: '#941329'
-  default_prompt: 'Use $inkloop-rune to build a playable game in the ink and colored-pencil style of The Briar King.'
+  default_prompt: 'Use $rune to build a playable game in the ink and colored-pencil style of The Briar King.'

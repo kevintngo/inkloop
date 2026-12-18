@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as garden from '../skills/inkloop-rune/assets/bellpath/rules.js';
-import * as reef from '../skills/inkloop-rune/assets/reef-post/rules.js';
-import * as clock from '../skills/inkloop-rune/assets/starwright/rules.js';
-import { seeded } from '../skills/inkloop-rune/assets/rune/random.js';
+import * as garden from '../../skills/rune/assets/bellpath/rules.js';
+import * as reef from '../../skills/rune/assets/reef-post/rules.js';
+import * as clock from '../../skills/rune/assets/starwright/rules.js';
+import { seeded } from '../../skills/rune/assets/rune/random.js';
 
 const views = [
   { width: 1000, height: 510, portrait: false },

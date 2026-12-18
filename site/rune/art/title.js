@@ -1,4 +1,4 @@
-import { IVORY } from '../../skills/inkloop-rune/assets/rune/pigment.js';
+import { IVORY } from '../../../skills/rune/assets/rune/pigment.js';
 
 export function title(pen) {
   const { shape, line, at, hatch } = pen;

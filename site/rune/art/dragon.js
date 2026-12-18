@@ -1,4 +1,4 @@
-import { INK, IVORY } from '../../skills/inkloop-rune/assets/rune/pigment.js';
+import { INK, IVORY } from '../../../skills/rune/assets/rune/pigment.js';
 import { blossom, star } from './landscape.js';
 
 function stud(pen, p, x, y, r) {

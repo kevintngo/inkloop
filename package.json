@@ -1,7 +1,7 @@
 {
-  "name": "inkloop-rune",
+  "name": "inkloop",
   "version": "1.0.0",
-  "description": "An agent skill for playable, hand-inked games on paper.",
+  "description": "Game art skills for coding agents. Each style comes with its own drawing recipes and examples.",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -11,18 +11,24 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "format": "prettier --write .",
-    "test": "node --test test/*.test.js",
+    "test": "node --test \"test/**/*.test.js\"",
     "test:browser": "node test/browser.js",
     "check": "prettier --check . && npm test && npm run build && npm run test:browser"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright-core": "1.66.0",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "yaml": "2.9.1"
   },
   "prettier": {
     "singleQuote": true,
     "printWidth": 104,
     "trailingComma": "all"
+  },
+  "homepage": "https://kevintngo.github.io/inkloop/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevintngo/inkloop.git"
   }
 }

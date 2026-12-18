@@ -1,5 +1,5 @@
-import { INK, IVORY } from '../../skills/inkloop-rune/assets/rune/pigment.js';
-import { seeded } from '../../skills/inkloop-rune/assets/rune/random.js';
+import { INK, IVORY } from '../../../skills/rune/assets/rune/pigment.js';
+import { seeded } from '../../../skills/rune/assets/rune/random.js';
 
 export function star(pen, x, y, size, fill) {
   pen.at(

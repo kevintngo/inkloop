@@ -1,7 +1,7 @@
-import { createPen } from '../../skills/inkloop-rune/assets/rune/pen.js';
-import { createPaper } from '../../skills/inkloop-rune/assets/rune/paper.js';
-import { surface } from '../../skills/inkloop-rune/assets/rune/surface.js';
-import { submarine } from '../../skills/inkloop-rune/assets/reef-post/submarine.js';
+import { createPen } from '../../../skills/rune/assets/rune/pen.js';
+import { createPaper } from '../../../skills/rune/assets/rune/paper.js';
+import { surface } from '../../../skills/rune/assets/rune/surface.js';
+import { submarine } from '../../../skills/rune/assets/reef-post/submarine.js';
 import { editions, graphite } from './editions.js';
 import { horizon, ledge } from './landscape.js';
 import { dragon } from './dragon.js';

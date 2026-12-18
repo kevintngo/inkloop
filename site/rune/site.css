@@ -350,7 +350,51 @@ footer {
   justify-content: space-between;
   font-size: 16px;
 }
-footer span {
+.install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 42px 0;
+}
+.install p {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--quiet);
+  max-width: 28em;
+  margin-top: 10px;
+}
+.command {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffcf4c4;
+  border: 1px solid var(--rule);
+  padding: 10px 12px 10px 20px;
+  min-width: 0;
+}
+.command code {
+  font:
+    15px/1.55 ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.command button {
+  background: var(--red);
+  color: #fff8e8;
+  min-width: 80px;
+  min-height: 44px;
+  font: 600 14px var(--sans);
+  border-radius: 3px 6px 3px 4px;
+}
+.command button:hover {
+  background: #671020;
+}
+footer a:first-child {
   font-weight: bold;
 }
 html:has(dialog[open]) {
@@ -390,6 +434,12 @@ iframe {
   border: 0;
 }
 @media (max-width: 940px) {
+  .install {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: minmax(0, 540px);
+    gap: 20px;
+  }
   .mast {
     height: 72px;
   }
@@ -487,6 +537,16 @@ iframe {
   }
 }
 @media (max-width: 490px) {
+  .command {
+    padding: 8px 9px 8px 12px;
+    gap: 8px;
+  }
+  .command code {
+    font-size: 13px;
+  }
+  .command button {
+    min-width: 68px;
+  }
   .wrap {
     width: 91%;
   }
@@ -555,4 +615,8 @@ iframe {
   .motion {
     margin: 0;
   }
+}
+
+.command code span {
+  white-space: nowrap;
 }

@@ -1,3 +1,4 @@
+import '../copy.js';
 import { decorate, illustration } from './art/studio.js';
 
 decorate();

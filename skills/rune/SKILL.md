@@ -1,10 +1,13 @@
 ---
-name: inkloop-rune
+name: rune
 description: >-
   Build or restyle playable games in Inkloop Rune, the pen-and-colored-pencil style of The Briar King.
   Use for Rune-style games, inked storybook characters, moving illustrations on textured paper,
   and matching game menus or effects. Includes a browser Canvas 2D kit and three playable examples.
 license: MIT
+metadata:
+  title: Rune
+  summary: Inked outlines, colored pencil and animated characters on textured paper.
 ---
 
 # Inkloop Rune
