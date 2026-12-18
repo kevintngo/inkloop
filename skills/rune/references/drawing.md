@@ -2,7 +2,7 @@
 
 ## Work in local units
 
-Draw an actor about 100 units tall with its pivot at the point of contact. Then position the drawing as one piece. These starting widths come from the Briar pen and the example characters.
+Draw an actor about 100 units tall with its pivot at the point of contact. Then position the drawing as one piece. Scale the following widths with the subject.
 
 | Mark         | Width at 100 units | Placement                                                |
 | ------------ | -----------------: | -------------------------------------------------------- |
@@ -50,7 +50,7 @@ Study the [ruler portraits](plates/rulers.webp). Cover the interior of each shap
 
 ## Scenery and paths
 
-Read [Thornwick](plates/village.webp) from across the room. A roof, door and sign form a landmark. Broken runs of stones guide the eye. The page remains visible through the routes.
+Read [the village](plates/village.webp) from across the room. A roof, door and sign form a landmark. Broken runs of stones guide the eye. The page remains visible through the routes.
 
 Place each landmark by hand and tie it to an interaction. At its foot, gather one large mass, a smaller contrasting object, a few flecks and a broken contact shadow. Anchor a tree with roots, a machine with bolts, a boat with wake lines. Seed families of variants by location, then change lean, damage, secondary silhouettes and marks. Preserve empty lanes around decisions.
 

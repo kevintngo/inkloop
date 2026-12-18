@@ -1,3 +1,4 @@
+@import '../../skills/rune/assets/illustration/studies.css';
 :root {
   color-scheme: light;
   font-family: Georgia, 'Times New Roman', serif;
@@ -132,9 +133,10 @@ h1 {
   color: var(--quiet);
 }
 .intro p {
-  font-size: clamp(18px, 1.61vw, 23px);
-  max-width: 18.1em;
-  line-height: 1.46;
+  font-size: clamp(25px, 2.6vw, 39px);
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1.17;
 }
 .action {
   display: inline-flex;
@@ -487,8 +489,7 @@ iframe {
   }
   .intro p {
     text-align: center;
-    font-size: 18px;
-    max-width: 30em;
+    font-size: 26px;
   }
   .plate {
     width: min(100%, 580px);
@@ -588,7 +589,10 @@ iframe {
     margin-left: 8px;
   }
   .intro p {
-    font-size: 17px;
+    font-size: 24px;
+  }
+  .mast nav a[href='#process'] {
+    display: none;
   }
   .action {
     font-size: 16px;

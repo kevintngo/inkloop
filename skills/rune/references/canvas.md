@@ -1,6 +1,12 @@
 # Canvas integration
 
-The ES modules in [assets/rune](../assets/rune/pen.js) use browser APIs and relative imports. No image service, build step or package install is needed to play a project over HTTP. The optional [creator](../scripts/create.mjs) needs Node.js and writes a new folder under an existing parent. It starts with a single registration mark in a blank scene. Pass an example name to copy a playable game.
+The ES modules in [assets/rune](../assets/rune/pen.js) use browser APIs and relative imports. Serve a project over HTTP with no image service, build step or runtime dependencies. The optional [creator](../scripts/create.mjs) needs Node.js and writes a new folder under an existing parent. It starts with a single registration mark in a blank scene. Pass an example name to copy an illustration sheet or game.
+
+## Still illustration
+
+The `illustration` starter is a page of independent drawings. Each piece uses a 360 × 360 coordinate system with the origin at the center. Start in [studies.js](../assets/illustration/studies.js). Replace the examples with the requested subjects. Keep the focal mass within 150 units of the center and reserve the outer margin for detail.
+
+Render at the desired resolution before export. For a transparent PNG, keep the background clear and use `source-atop` for any final paper flecks. For stationery or a print, draw paper first and leave the margins clear for type. See [the initial](../assets/illustration/initial.js) for a letter with an open counter, [the moth](../assets/illustration/moth.js) for paired forms and [the lantern](../assets/illustration/lantern.js) for an object built around a light source.
 
 ## First drawing
 
@@ -64,7 +70,7 @@ For a standalone HTML delivery, install esbuild as a development dependency in t
 
 ```sh
 npm install --save-dev esbuild
-node "<skill>/scripts/pack.mjs" . ../game.html
+node "<skill>/scripts/pack.mjs" . ../art.html
 ```
 
-The packer bundles the starter's local module scripts and stylesheets and includes the kit's MIT license. Use quoted attributes and paths relative to the game folder. It expects code-drawn content. If you add external fonts, pictures, audio, workers or fetches, handle those assets in your own build pipeline. Verify the file offline before delivery.
+The packer bundles the starter's local module scripts and stylesheets and includes the kit's MIT license. Use quoted attributes and paths relative to the project folder. It expects code-drawn content. If you add external fonts, pictures, audio, workers or fetches, handle those assets in your own build pipeline. Verify the file offline before delivery.

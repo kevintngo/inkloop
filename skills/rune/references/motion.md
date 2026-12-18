@@ -6,6 +6,10 @@ Bind texture to the part. Draw a wing inside its shoulder transform so the pigme
 
 Choose an anchor for every pose. Feet land on a ground mark. An axle crosses the hub. A fist grips a tool throughout the stroke. Use multiple connected shapes, front and back layers and occlusion to sell a turn. If the prop changes hands, move the grip point and solve the elbow toward it before drawing the sleeve.
 
+## Animate an illustration
+
+The [moon moth](../assets/illustration/moth.js) exposes a wing fold from 0 to 1. In an animation loop, pass `0.5 - 0.5 * Math.cos(seconds * Math.PI)` as the second argument to `moth` for one gentle fold every two seconds. The two wings pivot at the body. Keep the moon and abdomen fixed. Set the fold to zero for a reduced-motion still. When exporting a loop, omit the duplicated end frame.
+
 ## Design the action
 
 | Action   | Driving signal         | Visible result                                                                   |

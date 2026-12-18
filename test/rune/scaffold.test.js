@@ -16,7 +16,7 @@ test('Templates work in a new path without the rest of the repo', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'rune test '));
   t.after(() => rm(root, { recursive: true, force: true }));
   const license = await readFile(new URL('../../LICENSE', import.meta.url), 'utf8');
-  for (const name of ['blank', 'bellpath', 'reef-post', 'starwright']) {
+  for (const name of ['blank', 'illustration', 'bellpath', 'reef-post', 'starwright']) {
     const target = join(root, name);
     run(target, ...(name === 'blank' ? [] : [name]));
     assert.deepEqual((await readdir(target)).sort(), [name, 'index.html', 'rune'].sort());
@@ -47,6 +47,6 @@ test('Packing supports reordered attributes and rejects remote and out-of-projec
   assert.doesNotMatch(html, /<script[^>]+src=|stage\.css/);
   for (const external of ['https://example.com/a.js', '../other.js', '/index.js']) {
     await writeFile(file, source.replace('./blank/main.js', external));
-    await assert.rejects(standalone(file, build), /in the game folder/);
+    await assert.rejects(standalone(file, build), /in the project folder/);
   }
 });

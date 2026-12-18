@@ -1,7 +1,9 @@
+import { mountStudies } from '../../skills/rune/assets/illustration/studies.js';
 import '../copy.js';
 import { decorate, illustration } from './art/studio.js';
 
 decorate();
+mountStudies(document.querySelector('.studies'));
 const canvas = document.querySelector('#guardian');
 const art = illustration(canvas);
 const styles = [...document.querySelectorAll('[data-kind]')];

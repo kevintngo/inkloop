@@ -1,7 +1,7 @@
 {
   "name": "inkloop",
   "version": "1.0.0",
-  "description": "Game art skills for coding agents. Each style comes with its own drawing recipes and examples.",
+  "description": "Art styles for coding agents.",
   "private": true,
   "license": "MIT",
   "type": "module",

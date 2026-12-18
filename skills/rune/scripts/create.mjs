@@ -3,13 +3,14 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const [destination, example = 'blank', ...extra] = process.argv.slice(2);
-const usage = 'Usage: node create.mjs <new-directory> [blank|bellpath|reef-post|starwright]';
+const usage =
+  'Usage: node create.mjs <new-directory> [blank|illustration|bellpath|reef-post|starwright]';
 
 async function create() {
   if (
     !destination ||
     extra.length ||
-    !['blank', 'bellpath', 'reef-post', 'starwright'].includes(example)
+    !['blank', 'illustration', 'bellpath', 'reef-post', 'starwright'].includes(example)
   )
     throw new Error(usage);
   const assets = fileURLToPath(new URL('../assets/', import.meta.url));

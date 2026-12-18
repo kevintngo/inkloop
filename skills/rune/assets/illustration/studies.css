@@ -1,0 +1,74 @@
+.folio {
+  margin: 0;
+  padding: clamp(20px, 6vw, 80px);
+  color: #281f1a;
+  background: #faf4e6;
+  font:
+    18px/1.4 Georgia,
+    serif;
+  text-align: center;
+}
+.folio main {
+  max-width: 1240px;
+  margin: auto;
+}
+.folio h1 {
+  margin: 0;
+  letter-spacing: -0.05em;
+  font:
+    700 clamp(38px, 6vw, 72px)/1.1 Georgia,
+    serif;
+}
+.folio p {
+  margin: 16px 0 30px;
+}
+.studies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
+  padding-bottom: clamp(38px, 4vw, 64px);
+}
+.studies button {
+  min-width: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0 0 8px;
+  color: inherit;
+  text-align: center;
+  font:
+    700 clamp(18px, 2vw, 27px)/1.3 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.studies canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 6px;
+}
+.studies button::after {
+  content: '↓';
+  color: #941329;
+  margin-left: 0.42em;
+  font:
+    600 0.8em Georgia,
+    serif;
+}
+.studies button:hover {
+  color: #941329;
+}
+.studies button:focus-visible {
+  outline: 3px solid #135c97;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .studies {
+    grid-template-columns: minmax(0, 340px);
+    gap: 18px;
+    justify-content: center;
+  }
+  .studies button {
+    font-size: 24px;
+  }
+}

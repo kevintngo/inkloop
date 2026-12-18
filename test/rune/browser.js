@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { route } from '../../skills/rune/assets/reef-post/rules.js';
 import { layout, levels } from '../../skills/rune/assets/bellpath/rules.js';
 
@@ -98,6 +99,7 @@ export async function checkGallery({ page, base, local, resize }) {
   async function gallery() {
     await page.goto(base + '?still');
     await page.waitForFunction(() => document.querySelector('#motion').title);
+    assert.equal(await page.locator('.intro p').innerText(), 'Gothic Storybook');
     for (const view of [phone, { width: 320, height: 568 }, { width: 768, height: 1024 }, desktop])
       await resize(page, view, false);
     const art = new Set();
@@ -111,6 +113,22 @@ export async function checkGallery({ page, base, local, resize }) {
     await page.locator('#motion').click();
     await page.waitForFunction(() => document.querySelector('#motion').title.startsWith('Pause'));
     await page.locator('#motion').click();
+    const illustrations = page.locator('.studies button');
+    assert.equal(await illustrations.count(), 3);
+    for (const [index, name] of ['rose-initial', 'moon-moth', 'chapel-lantern'].entries()) {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        illustrations.nth(index).click(),
+      ]);
+      assert.equal(download.suggestedFilename(), 'rune-' + name + '.png');
+      const png = await readFile(await download.path());
+      assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+      assert.equal(png.readUInt32BE(16), 1440);
+      assert.equal(png.readUInt32BE(20), 1440);
+      assert.equal(png[25], 6);
+      await download.delete();
+    }
+    console.log('Illustrations · three 1440 × 1440 RGBA PNG downloads');
     const range = page.getByRole('slider');
     await range.press('End');
     assert.equal(await range.getAttribute('aria-valuetext'), '100% linework');

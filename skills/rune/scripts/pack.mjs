@@ -18,7 +18,7 @@ function resources(html) {
       throw new Error('Use a module script with a local entry point.');
     const file = style ? attrs.href : attrs.src;
     if (!file || /^(?:[a-z]+:|[\\/])|[?#]|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(file))
-      throw new Error('Keep stylesheets and scripts in the game folder. Check ' + tag);
+      throw new Error('Keep stylesheets and scripts in the project folder. Check ' + tag);
     entries.push({ tag, file, style });
   }
   if (!entries.some((entry) => !entry.style))
@@ -52,13 +52,13 @@ export async function standalone(entry, build) {
 async function run() {
   const [source, output, ...extra] = process.argv.slice(2);
   if (!source || !output || extra.length)
-    throw new Error('Usage: node pack.mjs <game-directory> <new-output.html>');
+    throw new Error('Usage: node pack.mjs <project-directory> <new-output.html>');
   const entry = resolve(source, 'index.html');
   let build;
   try {
     ({ build } = createRequire(entry)('esbuild'));
   } catch {
-    throw new Error('Install esbuild in the game directory before packing.');
+    throw new Error('Install esbuild in the project directory before packing.');
   }
   const html = await standalone(entry, build);
   try {

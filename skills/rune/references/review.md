@@ -1,8 +1,12 @@
 # Reviewing a frame
 
+## Still work
+
+Open the final export at the requested size and at thumbnail scale. Check that the subject stays recognizable without a caption. Inspect the light gaps inside letters, the corners of a frame and every extremity near the crop. Test transparent work against both light and dark backgrounds. For an interface, check real text and focus indicators at narrow widths.
+
 ## Repeat a pose
 
-For a project created from any starter, open `index.html?still` over HTTP. The animation clock waits for input. Use the browser console or a browser test to call `window.rune.step(30)` for a quarter second. To repeat a run, reload, send the same inputs and advance the same tick counts. Wait for fonts and the first resize before capturing. Open the page without the query for a normal play test.
+For an animated stage or game starter, open `index.html?still` over HTTP. The animation clock waits for input. Use the browser console or a browser test to call `window.rune.step(30)` for a quarter second. To repeat a run, reload, send the same inputs and advance the same tick counts. Wait for fonts and the first resize before capturing. Open the page without the query for a normal play test.
 
 Capture the opening, a decision in motion, a crowded moment and an outcome. Include a phone-sized viewport. At playing size, find the player, the goal and the hazard at a glance. At 3×, inspect the edges and where the ink attaches to the parts.
 
@@ -30,4 +34,4 @@ Paper estimates light, low-chroma areas including light fills. Ink counts pixels
 | The player disappears during an effect | Reorder the layers. Give the hazard a small ivory cut and simplify the scenery behind it.                |
 | Art is sharp but controls miss         | Test after resize. Use the field rectangle and logical units for pointer conversion.                     |
 
-Finish by playing without capture controls. Check a complete round, loss or a blocked move, restart, input release and focus recovery. Confirm the result still works when served from a different folder.
+For a game, finish by playing without capture controls. Check a complete round, loss or a blocked move, restart, input release and focus recovery. Confirm the result still works when served from a different folder.

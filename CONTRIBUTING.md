@@ -9,11 +9,11 @@ For example, a style called `example` would start with the following file. Repla
 ```md
 ---
 name: example
-description: Draw playable games in the style of a two-color linocut. Use for carved outlines, solid shadows and printed landscapes.
+description: Create two-color linocuts. Use for carved outlines, solid shadows and printed landscapes.
 license: MIT
 metadata:
   title: Example
-  summary: Two inks, carved edges and bold silhouettes.
+  summary: Two-color Linocut
 ---
 
 # Example
@@ -31,7 +31,7 @@ The collection page discovers every skill at build time and generates its instal
 
 - A skill alone gets a link to its source.
 - Add a wide cover at `site/<name>/media/cover.webp`. A 3:1 image fits the shelf.
-- Add `site/<name>/index.html` for a playable gallery at `/inkloop/<name>/`. Plain static files in that folder are copied directly. Keep links relative to the gallery.
+- Add `site/<name>/index.html` for a gallery at `/inkloop/<name>/`. Plain static files in that folder are copied directly. Keep links relative to the gallery.
 - A custom build can instead export `async function buildGallery({ output, site, skill })` from `site/<name>/build.mjs`. These arguments are directory URLs. Write a complete gallery with an `index.html` into `output`. The [Rune builder](site/rune/build.mjs) bundles Canvas games this way.
 
 Add the new style to the [README](README.md) with a screenshot, a demo link and its install command. Keep the individual style files independent.
