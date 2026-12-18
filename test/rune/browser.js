@@ -138,12 +138,20 @@ export async function checkGallery({ page, base, local, resize }) {
       const link = page.locator(`a[href="./${name}.html"]`);
       if (name === 'starwright') await link.press('Enter');
       else await link.click();
+      await page.waitForFunction((name) => {
+        const frame = document.querySelector('#play iframe');
+        return (
+          frame?.src.endsWith('/' + name + '.html') &&
+          frame.contentDocument?.URL === frame.src &&
+          frame.contentDocument.readyState === 'complete'
+        );
+      }, name);
       const frame = page.frameLocator('#play iframe');
       await frame.locator('#field').waitFor();
       assert.ok((await frame.locator('#score').innerText()).length);
       if (name === 'starwright')
         await page.waitForFunction(
-          () => document.querySelector('iframe').contentDocument.activeElement.id === 'field',
+          () => document.querySelector('#play iframe')?.contentDocument?.activeElement?.id === 'field',
         );
       if (name === 'bellpath') {
         await page.waitForFunction(() => document.activeElement.tagName === 'IFRAME');
