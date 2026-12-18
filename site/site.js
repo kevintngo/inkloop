@@ -16,6 +16,7 @@ const looks = {
   graphite: 'A graphite study of a dragon with construction lines',
 };
 let paused = reduced.matches || still;
+let keyboardEntry = false;
 let visible = true;
 let elapsed = 0,
   previous = 0,
@@ -76,6 +77,7 @@ for (const link of document.querySelectorAll('[data-game]')) {
   link.onclick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    keyboardEntry = event.detail === 0;
     const title = link.querySelector('h3').firstChild.textContent.trim();
     game.title = title;
     game.src = link.href;
@@ -87,7 +89,8 @@ for (const link of document.querySelectorAll('[data-game]')) {
 game.onload = () => {
   if (!dialog.open || game.src === 'about:blank') return;
   const page = game.contentDocument;
-  page?.getElementById('field')?.focus({ preventScroll: true });
+  const target = keyboardEntry && page ? page.getElementById('field') : game;
+  target?.focus({ preventScroll: true });
   page?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented && !page.querySelector('dialog[open]')) {
       event.preventDefault();
@@ -96,6 +99,7 @@ game.onload = () => {
   });
 };
 dialog.onclose = () => {
+  if (dialog.open) return;
   game.src = 'about:blank';
   updateMotion();
 };

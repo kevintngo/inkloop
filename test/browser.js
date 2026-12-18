@@ -157,11 +157,33 @@ async function gallery(page) {
   assert.equal(await range.getAttribute('aria-valuetext'), '0% linework');
   for (const name of pages) {
     const link = page.locator(`a[href="./${name}.html"]`);
-    await link.click();
+    if (name === 'starwright') await link.press('Enter');
+    else await link.click();
     const frame = page.frameLocator('#play iframe');
     await frame.locator('#field').waitFor();
     assert.ok((await frame.locator('#score').innerText()).length);
-    await page.getByRole('button', { name: 'Back to gallery' }).click();
+    if (name === 'starwright')
+      await page.waitForFunction(
+        () => document.querySelector('iframe').contentDocument.activeElement.id === 'field',
+      );
+    if (name === 'bellpath') {
+      await page.waitForFunction(() => document.activeElement.tagName === 'IFRAME');
+      await page.keyboard.press('ArrowUp');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await frame.locator('#score').innerText(), '1 / 3 bells');
+    }
+    for (const size of [phone, { width: 568, height: 320 }, desktop]) {
+      await resize(page, size, false);
+      const fits = await frame.locator('footer').evaluate((footer) => {
+        const root = document.documentElement;
+        return (
+          root.scrollWidth <= innerWidth && footer.getBoundingClientRect().bottom <= innerHeight + 1
+        );
+      });
+      assert.ok(fits, name + ' controls clipped in the gallery at ' + size.width);
+    }
+    if (name === 'starwright') await page.keyboard.press('Escape');
+    else await page.getByRole('button', { name: 'Back to gallery' }).click();
     assert.ok(!(await page.locator('#play').isVisible()));
     assert.ok(await link.evaluate((el) => document.activeElement === el));
   }
