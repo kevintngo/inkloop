@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Inkloop drawings</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #251c1a;
+        --rule: #c6ae89;
+        --blue: #135c97;
+        --wine: #941329;
+        --ui: system-ui, sans-serif;
+        color: var(--ink);
+        background: #faf6ed;
+        font-family: var(--ui);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        width: min(1152px, 92%);
+        margin: 0 auto;
+      }
+      header,
+      .actions,
+      .scrub,
+      .meta {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        min-height: 68px;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--rule);
+      }
+      header a {
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        font:
+          bold 1.7rem Georgia,
+          serif;
+        letter-spacing: -0.06em;
+      }
+      header a:where([href]):hover {
+        color: var(--wine);
+      }
+      #logo svg {
+        width: 1.03em;
+        margin-right: 0.23em;
+      }
+      main {
+        display: grid;
+        gap: clamp(1.4rem, 5vw, 5rem);
+        grid-template-columns: minmax(0, 1.64fr) minmax(280px, 1fr);
+        margin: clamp(2rem, 5vh, 6rem) 0;
+        align-items: center;
+      }
+      h1 {
+        font:
+          clamp(2.4rem, 4.9vw, 4.5rem)/1.04 Georgia,
+          serif;
+        margin: 0 0 0.3em;
+        letter-spacing: -0.055em;
+        overflow-wrap: anywhere;
+      }
+      p {
+        margin: 0;
+        line-height: 1.52;
+      }
+      #desc {
+        font:
+          clamp(1.06rem, 1.65vw, 1.36rem)/1.45 Georgia,
+          serif;
+        max-width: 34ch;
+        margin-bottom: 1.75rem;
+      }
+      #screen {
+        display: grid;
+        place-items: center;
+        width: 100%;
+      }
+      canvas {
+        display: block;
+        width: min(100%, calc(72svh * var(--ratio, 1)));
+        height: auto;
+        border-radius: 3px;
+        box-shadow:
+          0 0 0 1px #0002,
+          0 9px 32px -18px #4931224d;
+      }
+      .cutout {
+        background-color: #f5f0e3;
+      }
+      .cutout[data-mat='night'] {
+        background-color: #262837;
+      }
+      .cutout[data-mat='grid'] {
+        background-color: #fff;
+        background-image: conic-gradient(
+          #f2f0ed 90deg,
+          transparent 0 180deg,
+          #f2f0ed 0 270deg,
+          transparent 0
+        );
+        background-size: 26px 26px;
+      }
+      label,
+      #clock,
+      #format,
+      header span,
+      #note,
+      #intro {
+        font-size: 0.88rem;
+        color: #574736;
+      }
+      label {
+        display: block;
+        margin: 0 0 0.48rem;
+      }
+      select,
+      button,
+      input {
+        color: var(--ink);
+        accent-color: var(--wine);
+        font: inherit;
+      }
+      select,
+      button {
+        min-height: 44px;
+        padding: 0.62em 0.85em;
+        background: #fff;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+      }
+      button {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      select {
+        width: 100%;
+        text-overflow: ellipsis;
+      }
+      select,
+      button,
+      a[href],
+      input[type='range'] {
+        cursor: pointer;
+      }
+      button:enabled:hover,
+      select:hover {
+        border-color: var(--ink);
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      #switch {
+        display: flex;
+        align-items: center;
+        gap: 0.85em;
+        max-width: 55%;
+      }
+      #switch label {
+        margin: 0;
+        white-space: nowrap;
+      }
+      #surfaces {
+        display: flex;
+        align-items: center;
+        margin-top: 0.85rem;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 2px;
+      }
+      #surfaces button {
+        border: 0;
+        background: transparent;
+        font-size: 0.79rem;
+        color: #574736;
+        min-height: 36px;
+        padding: 0 1.12em;
+      }
+      #surfaces button[aria-pressed='true'] {
+        background: var(--ink);
+        color: #fffcf6;
+        border-radius: 4px;
+      }
+      #surfaces button:focus-visible {
+        z-index: 1;
+      }
+      .command span {
+        white-space: nowrap;
+      }
+      #collectionSelect {
+        width: min(14em, 100%);
+        padding: 0 0.65em;
+      }
+      .browse {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px 44px;
+        gap: 6px;
+      }
+      .browse button {
+        padding: 0;
+        font-size: 1.2rem;
+      }
+      .meta {
+        justify-content: space-between;
+        align-items: baseline;
+        font-variant-numeric: tabular-nums;
+      }
+      .scrub {
+        margin: 0.96rem 0 0.24rem;
+      }
+      #frame {
+        width: 100%;
+        margin: 0;
+        min-height: 32px;
+      }
+      .actions {
+        margin: 1.16rem 0 0.93rem;
+        gap: 0.7rem;
+      }
+      .actions button {
+        flex: 1;
+      }
+      #save {
+        background: var(--wine);
+        border-color: var(--wine);
+        color: white;
+      }
+      #save:hover {
+        background: #6b1020;
+      }
+      #note {
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      #error {
+        color: #9d2525;
+        overflow-wrap: anywhere;
+      }
+      aside {
+        margin-top: 1.6em;
+        padding-top: 1.26em;
+        border-top: 1px solid var(--rule);
+      }
+      .command {
+        display: flex;
+        align-items: center;
+        gap: 1.15em;
+        margin-top: 0.6em;
+        justify-content: space-between;
+      }
+      code {
+        font:
+          0.85rem/1.5 ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+      #copy {
+        font-size: 0.83rem;
+        color: var(--wine);
+        min-width: 71px;
+        background: transparent;
+      }
+      :disabled {
+        cursor: default;
+      }
+      @media (max-width: 500px) {
+        #logo {
+          font-size: 1.38rem;
+        }
+        #switch label {
+          display: none;
+        }
+        #collectionSelect {
+          padding: 0 0.3em;
+        }
+      }
+      @media (max-width: 770px) {
+        body {
+          width: min(92%, 540px);
+        }
+        header {
+          min-height: 60px;
+        }
+        main {
+          margin: 1rem 0 2.2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.1rem;
+        }
+        section {
+          width: 100%;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        #desc {
+          margin-bottom: 0.96rem;
+          font-size: 1.08rem;
+          max-width: none;
+        }
+        canvas {
+          width: min(100%, calc(48svh * var(--ratio, 1)));
+        }
+        .scrub {
+          margin: 0.35rem 0 0;
+        }
+        .actions {
+          margin: 1rem 0 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a id="logo"
+        ><svg viewBox="0 0 54 64" fill="none" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M26 2 32 12 45 21 35 49 19 49 8 22 21 12Z"
+            fill="#ac1728"
+            stroke="#231d1a"
+            stroke-width="3.4"
+          />
+          <path d="M27 9 27 31M15 23 21 39M38 21 34 35" stroke="#fff5db" stroke-width="2.9" />
+          <path d="m27 23 6 8-6 7-6-7z" fill="#fff5db" />
+          <path
+            d="M12 46 41 45 40 52 13 53ZM17 56 37 55 36 60 19 62Z"
+            fill="#231d1a"
+            stroke="#231d1a"
+            stroke-width="2.8"
+          /></svg
+        >Inkloop</a
+      >
+      <span id="edition">Drawing studio</span>
+      <div id="switch" hidden>
+        <label for="collectionSelect">Film style</label>
+        <select id="collectionSelect" aria-label="Film style"></select>
+      </div>
+    </header>
+    <main>
+      <div id="screen">
+        <canvas id="art" width="640" height="640" role="img" aria-label="Drawing preview"></canvas>
+        <div id="surfaces" role="group" aria-label="Preview background" hidden>
+          <button type="button" data-surface="paper" aria-pressed="true">Paper</button>
+          <button type="button" data-surface="night" aria-pressed="false">Dark</button>
+          <button type="button" data-surface="grid" aria-pressed="false">Checkerboard</button>
+        </div>
+      </div>
+      <section>
+        <h1 id="title">Drawings</h1>
+        <p id="desc"></p>
+        <label for="mode">Choose a drawing</label>
+        <div class="browse">
+          <select id="mode"></select>
+          <button type="button" id="prev" aria-label="Previous drawing">←</button>
+          <button type="button" id="next" aria-label="Next drawing">→</button>
+        </div>
+        <div class="scrub">
+          <input id="frame" type="range" aria-label="Frame" min="0" value="0" step="1" />
+        </div>
+        <div class="meta"><span id="clock"></span><span id="format"></span></div>
+        <div class="actions">
+          <button id="play" type="button" disabled>Play</button>
+          <button id="save" type="button" disabled>Save PNG</button>
+        </div>
+        <p id="note"></p>
+        <p id="error" role="alert"></p>
+        <aside id="agent" hidden>
+          <p id="intro"></p>
+          <div id="install">
+            <code id="cli"></code>
+            <button id="copy" type="button" aria-label="Copy install command">Copy</button>
+          </div>
+        </aside>
+        <noscript>Enable JavaScript to draw and export frames locally.</noscript>
+      </section>
+    </main>
+    <script type="application/json" id="bundle">
+      null
+    </script>
+    <script type="module">
+      const el = (id) => document.getElementById(id);
+      const canvas = el('art'),
+        c = canvas.getContext('2d'),
+        range = el('frame');
+      const menu = el('mode'),
+        styles = el('collectionSelect'),
+        play = el('play'),
+        save = el('save');
+      const pack = JSON.parse(el('bundle').textContent) || {
+        kits: [{ hand: './hand.mjs', draw: './draw.mjs' }],
+      };
+      let spec,
+        modes,
+        model,
+        draw,
+        running = false,
+        base = 0,
+        frame = 0,
+        first = true,
+        handle;
+      const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const active = () => modes.find((m) => m.id === menu.value);
+      const multiple = pack.kits.length > 1;
+      const still = () => active().still || spec.frames === 1;
+      for (const button of el('surfaces').children) {
+        button.onclick = () => {
+          canvas.dataset.mat = button.dataset.surface;
+          for (const item of el('surfaces').children)
+            item.setAttribute('aria-pressed', item === button);
+        };
+      }
+      function pause() {
+        running = false;
+        play.textContent = 'Play';
+        cancelAnimationFrame(handle);
+      }
+      function fail(err) {
+        pause();
+        el('error').textContent =
+          'Could not draw this frame. ' + String(err.message || err).slice(0, 350);
+        save.disabled = true;
+      }
+      function show(f) {
+        frame = Math.min(Math.max(0, Math.floor(f)), spec.frames - 1);
+        range.value = frame;
+        el('clock').textContent = still()
+          ? 'Still image'
+          : 'Frame ' + frame + ' of ' + (spec.frames - 1);
+        c.save();
+        try {
+          c.clearRect(0, 0, canvas.width, canvas.height);
+          draw(c, model, frame, menu.value);
+          el('error').textContent = '';
+          save.disabled = false;
+        } catch (e) {
+          fail(e);
+        } finally {
+          c.restore();
+        }
+      }
+      function clock(t) {
+        if (!running) return;
+        const f = Math.floor(((t - base) * spec.fps) / 1000);
+        if (f >= spec.frames) {
+          pause();
+          show(spec.frames - 1);
+          return;
+        }
+        const step = spec.step || 1;
+        if (f >= 0 && Math.floor(f / step) !== Math.floor(frame / step)) show(f);
+        if (running) handle = requestAnimationFrame(clock);
+      }
+      function choose() {
+        pause();
+        first = true;
+        const m = active();
+        range.disabled = play.disabled = !!still();
+        el('surfaces').hidden = !m.transparent;
+        canvas.classList.toggle('cutout', !!m.transparent);
+        canvas.setAttribute('aria-label', spec.title + ', ' + m.label);
+        el('note').textContent =
+          multiple && m.id === 'butterfly'
+            ? 'Switch films above to compare butterflies. The PNG is transparent.'
+            : m.transparent
+              ? 'Choose a background for the preview. The PNG is transparent.'
+              : still()
+                ? 'Save this print at full resolution.'
+                : 'Drag the slider to choose a frame. Save a full-resolution drawing.';
+        show(m.poster ?? spec.poster ?? 0);
+      }
+      async function load(index) {
+        pause();
+        const previous = menu.value || (multiple ? 'butterfly' : 'scene');
+        el('prev').disabled = el('next').disabled = true;
+        styles.disabled = menu.disabled = range.disabled = save.disabled = play.disabled = true;
+        try {
+          const kit = pack.kits[index],
+            hand = await import(kit.hand),
+            shot = await import(kit.draw);
+          spec = shot.spec;
+          draw = shot.draw;
+          document.title = spec.title + ' · Inkloop';
+          el('title').textContent = spec.title;
+          el('desc').textContent = spec.summary || '';
+          canvas.width = spec.width;
+          canvas.height = spec.height;
+          canvas.style.setProperty('--ratio', spec.width / spec.height);
+          model = hand.createHand({ size: spec.width });
+          el('format').textContent = spec.width + ' × ' + spec.height;
+          modes = spec.modes || [
+            { id: 'scene', label: 'Scene' },
+            { id: 'subject', label: 'Subject', transparent: true },
+          ];
+          range.max = spec.frames - 1;
+          menu.replaceChildren();
+          const groups = new Map();
+          for (const m of modes) {
+            const label = m.group ?? (m.transparent ? 'Transparent drawings' : 'Scenes');
+            if (!groups.has(label)) {
+              const group = document.createElement('optgroup');
+              group.label = label;
+              groups.set(label, group);
+              menu.append(group);
+            }
+            groups.get(label).append(new Option(m.label, m.id));
+          }
+          menu.value = modes.some((m) => m.id === previous) ? previous : 'scene';
+          if (menu.selectedIndex < 0) menu.selectedIndex = 0;
+          el('prev').disabled = el('next').disabled = modes.length < 2;
+          menu.disabled = false;
+          choose();
+        } catch (e) {
+          fail(e);
+        } finally {
+          styles.disabled = false;
+        }
+      }
+      menu.onchange = choose;
+      function shift(n) {
+        menu.selectedIndex = (menu.selectedIndex + n + menu.options.length) % menu.options.length;
+        choose();
+      }
+      el('prev').onclick = () => shift(-1);
+      el('next').onclick = () => shift(1);
+      range.oninput = () => {
+        pause();
+        first = false;
+        show(+range.value);
+      };
+      play.onclick = () => {
+        if (running) {
+          pause();
+          return;
+        }
+        if (first || frame >= spec.frames - 1) show(0);
+        if (save.disabled) return;
+        first = false;
+        base = performance.now() - (frame * 1000) / spec.fps;
+        play.textContent = 'Pause';
+        running = true;
+        handle = requestAnimationFrame(clock);
+      };
+      save.onclick = () => {
+        pause();
+        const name = [spec.title, menu.value, frame]
+          .join('-')
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-');
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            fail(Error('PNG export failed.'));
+            return;
+          }
+          const a = document.createElement('a');
+          a.download = name + '.png';
+          a.href = URL.createObjectURL(blob);
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        }, 'image/png');
+      };
+      media.addEventListener('change', () => {
+        if (media.matches) pause();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+      });
+      if (pack.gallery) {
+        el('logo').href = '../';
+        el('logo').title = 'Browse the collection';
+      }
+      if (multiple) {
+        el('switch').hidden = false;
+        el('edition').hidden = true;
+        pack.kits.forEach((k, i) => styles.append(new Option(k.title, String(i))));
+        styles.onchange = () => load(Number(styles.value));
+      }
+      if (pack.selector && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(pack.selector)) {
+        el('agent').hidden = false;
+        el('install').className = 'command';
+        el('intro').textContent = multiple
+          ? 'Give your agent a video. Inkloop helps it study the style, draw something new and package the tools as a skill.'
+          : 'Install this style to draw and animate new scenes with your coding agent.';
+        const code = el('cli'),
+          copy = el('copy');
+        const flag = document.createElement('span');
+        flag.textContent = '--skill';
+        code.append('npx skills add kevintngo/inkloop ', flag, ' ' + pack.selector);
+        let timer;
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            copy.textContent = 'Copied';
+          } catch {
+            window.getSelection()?.selectAllChildren(code);
+            copy.textContent = 'Selected';
+          }
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            copy.textContent = 'Copy';
+          }, 2200);
+        };
+      }
+      await load(0);
+    </script>
+  </body>
+</html>

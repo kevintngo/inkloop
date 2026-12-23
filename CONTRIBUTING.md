@@ -2,6 +2,8 @@
 
 ## 1. Create one self-contained skill
 
+Starting from a film? The [Inkloop skill](skills/inkloop/SKILL.md) walks through a frame study, an editable Canvas drawing, and a [packer](skills/inkloop/references/kit.md) for the standalone folder. Keep the reference footage and frame captures out of the repository.
+
 Create `skills/<name>/SKILL.md`. Use a short lowercase name with letters, digits and optional hyphens. The directory and the `name` field must match. The name becomes the install selector.
 
 For example, a style called `example` would start with the following file. Replace the name and the art direction with your own.
@@ -33,6 +35,7 @@ The collection page discovers every skill at build time and generates its instal
 - Add a wide cover at `site/<name>/media/cover.webp`. A 3:1 image fits the shelf.
 - Add `site/<name>/index.html` for a gallery at `/inkloop/<name>/`. Plain static files in that folder are copied directly. Keep links relative to the gallery.
 - A custom build can instead export `async function buildGallery({ output, site, skill })` from `site/<name>/build.mjs`. These arguments are directory URLs. Write a complete gallery with an `index.html` into `output`. The [Rune builder](site/rune/build.mjs) bundles Canvas games this way.
+- A style made by the packer can use the [single-film builder](site/dew/build.mjs). It embeds the two modules and a viewer that works offline. The Inkloop comparison is a separate six-film study.
 
 Add the new style to the [README](README.md) with a screenshot, a demo link and its install command. Keep the individual style files independent.
 

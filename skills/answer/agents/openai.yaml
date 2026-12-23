@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Answer'
+  short_description: 'Three-ink Risograph worlds and traveling rings'
+  default_prompt: 'Use $answer to print a blue heron at sunset. Let a ripple reveal the night sky inside its reflection.'

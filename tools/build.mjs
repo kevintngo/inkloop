@@ -3,6 +3,9 @@ import { basename } from 'node:path';
 import { discover, card, root } from './collection.mjs';
 
 const styles = await discover();
+// Put the tool for building styles before the alphabetized collection.
+const start = styles.findIndex((style) => style.name === 'inkloop');
+if (start > 0) styles.unshift(...styles.splice(start, 1));
 const dist = new URL('dist/', root);
 const site = new URL('site/', root);
 await rm(dist, { recursive: true, force: true });

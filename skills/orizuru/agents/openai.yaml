@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Orizuru'
+  short_description: 'Hinged origami, flying cranes and inked reflections'
+  default_prompt: 'Use $orizuru to fold a new paper swallow, then draw it skimming a lotus pond with a reflection under each wing.'

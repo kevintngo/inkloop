@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Dew'
+  short_description: 'Technical pen, iridescent wings and a drop of water'
+  default_prompt: 'Use $dew to draw a fruit fly cleaning one antenna on the rim of a glass. Show the window inverted in a bead of water.'
