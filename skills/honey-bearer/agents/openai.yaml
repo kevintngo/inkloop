@@ -1,4 +1,0 @@
-interface:
-  display_name: 'Honey Bearer'
-  short_description: 'Engraved bees, pollen, honeycomb and apple blossom'
-  default_prompt: 'Use $honey-bearer to show a worker brushing pollen into her baskets while an apple blossom rocks beneath her feet.'

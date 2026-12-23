@@ -1,4 +1,0 @@
-interface:
-  display_name: 'Still Here'
-  short_description: 'Ballpoint dinosaurs, birds and animals in dry crayon'
-  default_prompt: 'Use $still-here to draw a triceratops calf trying to copy a robin hopping across a fern. Keep the calf’s weight in its feet.'

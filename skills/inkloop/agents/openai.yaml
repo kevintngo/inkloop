@@ -1,4 +1,0 @@
-interface:
-  display_name: 'Inkloop'
-  short_description: 'Build a drawing and animation skill from a video'
-  default_prompt: 'Use $inkloop to turn my video into a reusable drawing and animation skill, then test it with an original scene.'

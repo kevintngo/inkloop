@@ -1,4 +1,0 @@
-interface:
-  display_name: 'Watermelon'
-  short_description: 'Ants, sunlit fields and watermelon drawn cell by cell'
-  default_prompt: 'Use $watermelon to draw two ants of different sizes balancing on a rind. Have the smaller ant carry a seed into the shade.'
